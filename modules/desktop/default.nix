@@ -2,7 +2,8 @@
 
 {
   imports = [
-    ./niri.nix
+    ./greeter.nix
+    ./desktop.nix
     ./services.nix
     ./fonts.nix
     ./security.nix
