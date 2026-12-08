@@ -22,11 +22,10 @@
 
       #border.enable = false; 
     };
-    # Auto-save screenshots here
-    screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
     spawn-at-startup = [
       { command = [ "udiskie" "-t" ]; }
+      # Remove this line if the DMS clipboard keeps history without it
       { command = [ "wl-paste" "--watch" "cliphist" "store" ]; }
       { command = [ "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1" ]; }
       { command = [ "filen-desktop" ]; }
@@ -35,16 +34,20 @@
     binds = {
       # ── Launchers ────────────────────────────────────────────
       "Mod+Return".action.spawn = "foot";
-      "Mod+R".action.spawn = ["wofi" "--show" "drun"];
+      "Mod+R".action.spawn = ["dms" "ipc" "call" "spotlight" "toggle"];
       "Mod+B".action.spawn = "librewolf";
       "Mod+E".action.spawn = ["foot" "-e" "yazi"];
-      "Mod+L".action.spawn = "hyprlock";
-      "Mod+W".action.spawn = ["bash" "-c" "cliphist list | wofi --dmenu | cliphist decode | wl-copy"];
+      "Mod+L".action.spawn = ["dms" "ipc" "call" "lock" "lock"];
+      "Mod+W".action.spawn = ["dms" "ipc" "call" "clipboard" "toggle"];
       "Mod+M".action.spawn = ["foot" "-e" "rmpc"];
       "Mod+Z".action.spawn = ["foot" "-e" "zellij" "attach" "-c" "main"];
 
+      # ── DMS Extras ────────────────────────────────────────────
+      "Mod+N".action.spawn = ["dms" "ipc" "call" "notifications" "toggleDoNotDisturb"];
+      "Mod+Shift+W".action.spawn = ["dms" "ipc" "call" "wallpaper" "next"];
+      "Mod+Shift+T".action.spawn = ["dms" "ipc" "call" "theme" "toggle"];
+
       # ── Custom Scripts ──────────────────────────────────────────────────────
-      "Mod+Alt+W".action.spawn = [ "wall-cycle" ];
 
       # ── Windows ───────────────────────────────────────────────
       "Mod+C".action.close-window = {};
@@ -102,9 +105,9 @@
       "Mod+Shift+Page_Down".action.move-column-to-workspace-down = {};
 
       # ── Screenshots ───────────────────────────────────────────
-      "Print".action.screenshot = {};
-      "Mod+Print".action.screenshot-window = {};
-      "Mod+Shift+Print".action.screenshot-screen = {};
+      "Print".action.spawn = [ "dms" "screenshot" "-d" "${config.home.homeDirectory}/Pictures/Screenshots" ];
+      "Mod+Shift+Print".action.spawn = [ "dms" "screenshot" "full" "-d" "${config.home.homeDirectory}/Pictures/Screenshots" ];
+      "Mod+Print".action.spawn = [ "dms" "screenshot" "window" "-d" "${config.home.homeDirectory}/Pictures/Screenshots" ];
 
       # ── Media Keys ────────────────────────────────────────────
       "XF86AudioRaiseVolume".action.spawn = ["wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"];
@@ -115,6 +118,7 @@
       "XF86AudioPrev".action.spawn = ["playerctl" "previous"];
 
       # ── Session ───────────────────────────────────────────────
+      "Mod+Shift+E".action.spawn = ["dms" "ipc" "call" "powermenu" "toggle"];
       "Mod+Shift+Q".action.quit = {};
     };
 
@@ -136,3 +140,4 @@
     ];
   };
 }
+

@@ -1,5 +1,5 @@
 {
   imports = [
-    ./wall-cycle.nix
+    # Scrip.nix
   ];
 }
