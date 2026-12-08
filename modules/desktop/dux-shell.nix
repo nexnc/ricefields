@@ -22,28 +22,28 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ cfg.package pkgs.quickshell ] ++ cfg.extraPackages;
+  config = lib.mkMerge [
+    { programs.dms.enable = lib.mkDefault config.profile.desktop; }
 
-    # Services the shell commonly talks to (network, battery, power profiles, etc.)
-    networking.networkmanager.enable = lib.mkDefault true;
-    services.upower.enable = lib.mkDefault true;
-    services.power-profiles-daemon.enable = lib.mkDefault true;
+    (lib.mkIf cfg.enable {
+      environment.systemPackages = [ cfg.package pkgs.quickshell ] ++ cfg.extraPackages;
 
-    systemd.user.services.dms = lib.mkIf cfg.autostart {
-      description = "Dux Modular Shell";
-      wantedBy = [ "graphical-session.target" ];
-      partOf = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
+      networking.networkmanager.enable = lib.mkDefault true;
+      services.upower.enable = lib.mkDefault true;
+      services.power-profiles-daemon.enable = lib.mkDefault true;
 
-      path = [ pkgs.quickshell ] ++ cfg.extraPackages;
-
-      serviceConfig = {
-        ExecStart = "${cfg.package}/bin/dms run --session";
-        Restart = "on-failure";
-        RestartSec = 2;
+      systemd.user.services.dms = lib.mkIf cfg.autostart {
+        description = "Dux Modular Shell";
+        wantedBy = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        path = [ pkgs.quickshell ] ++ cfg.extraPackages;
+        serviceConfig = {
+          ExecStart = "${cfg.package}/bin/dms run --session";
+          Restart = "on-failure";
+          RestartSec = 2;
+        };
       };
-    };
-  };
+    })
+  ];
 }
-
