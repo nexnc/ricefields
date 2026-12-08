@@ -7,8 +7,12 @@
     defaultEditor = true;
     nixpkgs.source = pkgs.path;
 
+    clipboard = {
+      register = "unnamedplus";
+      providers.wl-copy.enable = true;
+    };
+
     opts = {
-      clipboard = "unnamedplus";
       number = true;
       relativenumber = true;
       shiftwidth = 2;
@@ -26,7 +30,21 @@
       splitbelow = true;
     };
 
-    globals.mapleader = " ";
+    globals = {
+      mapleader = " ";
+      clipboard = {
+        name = "wl-clipboard";
+        copy = {
+          "+" = "${pkgs.wl-clipboard}/bin/wl-copy";
+          "*" = "${pkgs.wl-clipboard}/bin/wl-copy --primary";
+        };
+        paste = {
+          "+" = "${pkgs.wl-clipboard}/bin/wl-paste --no-newline";
+          "*" = "${pkgs.wl-clipboard}/bin/wl-paste --primary --no-newline";
+        };
+        cache_enabled = 0;
+      };
+    };
 
     plugins = {
       lualine.enable = true;
