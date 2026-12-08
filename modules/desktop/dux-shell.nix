@@ -17,7 +17,10 @@ in
 
     extraPackages = lib.mkOption {
       type = lib.types.listOf lib.types.package;
-      default = [ ];
+      default = [
+        pkgs.bash
+        pkgs.niri
+      ];
       description = "Extra packages dms needs on its PATH.";
     };
   };
@@ -47,3 +50,4 @@ in
     })
   ];
 }
+
