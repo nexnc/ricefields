@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-services.mpd = {
+  services.mpd = {
     enable = true;
     musicDirectory = "~/Music";
     network.listenAddress = "127.0.0.1";
@@ -25,5 +25,6 @@ services.mpd = {
     '';
   };
 
-services.mpd-mpris.enable = true;
+  services.mpd-mpris.enable = true;
+  systemd.user.services.mpd-mpris.Unit.After = [ "mpd.service" ];
 }
