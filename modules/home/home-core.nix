@@ -82,7 +82,6 @@ in
 
     # ── security
     gpg-tui
-    gcr
   ];
 
   # ▌ENVIRONMENT
