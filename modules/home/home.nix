@@ -15,7 +15,7 @@
 
 let
   # ▌DEFAULTS
-  fileManager = "nemo.desktop";
+  fileManager = "dfiles.desktop";
   browser = "librewolf.desktop";
   pdfViewer = "org.kde.okular.desktop";
 in
