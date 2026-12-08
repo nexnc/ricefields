@@ -26,7 +26,6 @@
     screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
     spawn-at-startup = [
-      { command = [ "swaync" ]; }
       { command = [ "udiskie" "-t" ]; }
       { command = [ "wl-paste" "--watch" "cliphist" "store" ]; }
       { command = [ "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1" ]; }
