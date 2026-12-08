@@ -12,6 +12,7 @@
 
     layout = {
       gaps = 5;
+      background-color = "#000000";
       center-focused-column = "always";
       preset-column-widths = [
         { proportion = 0.33333; }
@@ -25,9 +26,6 @@
 
     spawn-at-startup = [
       { command = [ "udiskie" "-t" ]; }
-      # Remove this line if the DMS clipboard keeps history without it
-      { command = [ "wl-paste" "--watch" "cliphist" "store" ]; }
-      { command = [ "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1" ]; }
       { command = [ "filen-desktop" ]; }
     ];
 
