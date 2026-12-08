@@ -63,7 +63,6 @@ in
 
     # ── terminal tools
     wl-clipboard
-    cliphist
     eza
     ripgrep
     fd
