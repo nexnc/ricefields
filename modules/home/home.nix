@@ -81,7 +81,16 @@ in
     kdePackages.okular
     qbittorrent
     valent
-    filen-desktop
+    (filen-desktop.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ asar ];
+      postFixup = (old.postFixup or "") + ''
+        asar extract "$out/share/filen-desktop/resources/app.asar" ./filen-asar
+        substituteInPlace ./filen-asar/dist/index.js \
+          --replace-fail "app.isUnityRunning()" "false"
+        asar pack ./filen-asar "$out/share/filen-desktop/resources/app.asar"
+        rm -rf ./filen-asar
+       '';
+      }))
     pavucontrol
   ];
 
