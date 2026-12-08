@@ -10,11 +10,10 @@ lib.mkIf config.profile.desktop {
   environment.systemPackages = with pkgs; [
     wget
     curl
-    nemo
+    dux-files
     gparted
     udiskie
     polkit_gnome
-    ddcutil
     podman-tui
     podman-compose
     slirp4netns
