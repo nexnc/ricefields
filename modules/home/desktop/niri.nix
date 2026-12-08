@@ -26,7 +26,8 @@
 
     spawn-at-startup = [
       { command = [ "udiskie" "-t" ]; }
-      { command = [ "filen-desktop" ]; }
+      { command = [ "sh" "-c" "systemctl --user is-active --quiet dms.service || sleep 3; exec filen-desktop" ]; }
+
     ];
 
     binds = {
