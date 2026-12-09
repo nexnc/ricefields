@@ -20,6 +20,7 @@ in
       default = [
         pkgs.bash
         pkgs.niri
+        pkgs.flatpak
       ];
       description = "Extra packages dms needs on its PATH.";
     };
