@@ -1,35 +1,22 @@
-{ config, lib, pkgs, ... }: 
+{ config, lib, pkgs, ... }:
 
 let
   currentTheme = config.profile.theme;
 
   themes = {
-    rose-pine = {
-      scheme = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
-      wallpaper = ../../wallpapers/nix.jpg;
-    };
-    eldritch = {
-      scheme = "${pkgs.base16-schemes}/share/themes/eldritch.yaml";
-      wallpaper = ../../wallpapers/nix.jpg;
-    };
-    mellow-purple = {
-      scheme = "${pkgs.base16-schemes}/share/themes/mellow-purple.yaml";
-      wallpaper = ../../wallpapers/nix.jpg;
-    };
-    catppuccin-mocha = {
-      scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
-      wallpaper = ../../wallpapers/nix.jpg;
-    };
+    rose-pine = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
+    eldritch = "${pkgs.base16-schemes}/share/themes/eldritch.yaml";
+    mellow-purple = "${pkgs.base16-schemes}/share/themes/mellow-purple.yaml";
+    catppuccin-mocha = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
   };
-  
-  selected = themes."${currentTheme}" or themes.catppuccin-mocha;
+
+  selectedScheme = themes."${currentTheme}" or themes.catppuccin-mocha;
 
 in
 lib.mkIf config.profile.desktop {
   stylix = {
     enable = true;
-    image = selected.wallpaper;
-    base16Scheme = selected.scheme;
+    base16Scheme = selectedScheme;
     polarity = "dark";
 
     cursor = {
