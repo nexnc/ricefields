@@ -10,6 +10,6 @@
     ./packages.nix
     ./steam.nix
     ./stylix.nix
-    ./dux-shell.nix
+    ./dms.nix
   ];
 }
