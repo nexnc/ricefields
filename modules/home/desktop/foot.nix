@@ -16,14 +16,8 @@
       };
       csd.preferred = "none";
       mouse.hide-when-typing = "yes";
-      colors-dark = {
-        background = lib.mkForce "0f111a";
-        alpha = lib.mkForce "0.68";
-      };
-      colors-light = {
-        background = lib.mkForce "0f111a";
-        alpha = lib.mkForce "0.68";
-      };
+      colors-dark.alpha = lib.mkForce "0.68";
+      colors-light.alpha = lib.mkForce "0.68";
     };
   };
 }
