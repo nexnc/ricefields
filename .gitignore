@@ -1,5 +1,2 @@
-*.key
-*.txt
-*.pem
-result
-
+.direnv/
+.envrc
