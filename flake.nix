@@ -1,6 +1,6 @@
 # flake.nix
 {
-  description = "Level 4 Dendritic NixOS Config";
+  description = "Master Flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
