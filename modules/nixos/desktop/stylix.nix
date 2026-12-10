@@ -26,6 +26,7 @@ in
     enable = true;
     base16Scheme = themes.${config.profile.theme} or themes.catppuccin-mocha;
     polarity = "dark";
+    opacity.terminal = 0.80;
 
     cursor = {
       package = pkgs.bibata-cursors;
