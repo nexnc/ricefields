@@ -1,334 +1,137 @@
-# Ricefields
+# nexnc // NixOS
 
-<div align="center">
-
-![NixOS](https://img.shields.io/badge/NixOS-26.05-5277C3.svg?style=for-the-badge&logo=nixos&logoColor=white)
-![Flakes](https://img.shields.io/badge/Nix-Flakes-7EB5D6.svg?style=for-the-badge&logo=nixos&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
-![Security](https://img.shields.io/badge/Security-Hardened-red.svg?style=for-the-badge)
-
-**A modular, security-hardened, declarative NixOS environment managed via Nix Flakes.**
-
-**Mirrors:** [GitHub](https://github.com/nexnc/ricefields) (source of truth) · [GitLab](https://gitlab.com/nexnc/ricefields) · [Codeberg](https://codeberg.org/nexnc/ricefields)
-
-</div>
-
----
-
-## Architecture
-
-Ricefields uses a modular flake structure that cleanly separates system-level NixOS configuration from user-space Home Manager modules. Every host is assembled by a single builder (`modules/mkHost.nix`), so adding a machine means adding a small host file rather than copying a whole configuration.
+Flake-based NixOS + Home Manager configuration for **raven** (AMD workstation, niri + dms).
+Built around three rules: **one concern per file**, **system vs user is a hard line**,
+**everything is greppable**.
 
 ```
-.
-├── flake.lock
-├── flake.nix                        # Flake entry point, defines hosts
-├── hosts                            # One directory per machine
-│   ├── comet
-│   │   ├── comet.nix
-│   │   └── hardware-configuration.nix
-│   ├── gamma
-│   │   ├── gamma.nix
-│   │   └── hardware-configuration.nix
-│   ├── kerr
-│   │   ├── hardware-configuration.nix
-│   │   └── kerr.nix
-│   └── raven                        # Workstation (AMD GPU, containers, local AI)
-│       ├── containers               # Podman services (Cloudflared, Portainer)
-│       │   ├── cloudflared.nix
-│       │   ├── default.nix
-│       │   └── portainer.nix
-│       ├── hardware-configuration.nix
-│       ├── hardware.nix             # AMD GPU, disk mounts, hardware specifics
-│       ├── LocalAI                  # Ollama + Open WebUI
-│       │   ├── default.nix
-│       │   └── ollama.nix
-│       └── raven.nix                # Host entry point
-├── LICENSE
-├── modules
-│   ├── desktop                      # NixOS-level desktop stack
-│   │   ├── default.nix
-│   │   ├── fonts.nix
-│   │   ├── niri.nix
-│   │   ├── packages.nix
-│   │   ├── security.nix
-│   │   ├── services.nix
-│   │   ├── steam.nix
-│   │   └── stylix.nix
-│   ├── environments                 # Development toolchains
-│   │   ├── cpp.nix
-│   │   ├── python.nix
-│   │   └── rust.nix
-│   ├── home                         # Home Manager (user-level)
-│   │   ├── desktop                  # Niri, Waybar, Hyprlock, SwayNC, etc.
-│   │   │   ├── default.nix
-│   │   │   ├── hyprlock.nix
-│   │   │   ├── ironbar.nix
-│   │   │   ├── niri.nix
-│   │   │   ├── swaync.nix
-│   │   │   ├── swww.nix
-│   │   │   ├── theme.nix
-│   │   │   ├── waybar.nix
-│   │   │   ├── wlogout.nix
-│   │   │   └── wofi.nix
-│   │   ├── home-cli.nix
-│   │   ├── home-core.nix
-│   │   ├── home.nix                 # HM entry point
-│   │   ├── programs                 # CLI & GUI applications
-│   │   │   ├── default.nix
-│   │   │   ├── direnv.nix
-│   │   │   ├── fish.nix
-│   │   │   ├── foot.nix
-│   │   │   ├── fzf.nix
-│   │   │   ├── git.nix
-│   │   │   ├── gitui.nix
-│   │   │   ├── gpg.nix
-│   │   │   ├── jujutsu.nix
-│   │   │   ├── lazygit.nix
-│   │   │   ├── mpv.nix
-│   │   │   ├── neovim.nix
-│   │   │   ├── rmpc.nix
-│   │   │   ├── sequoia.nix
-│   │   │   ├── ssh.nix
-│   │   │   ├── starship.nix
-│   │   │   ├── yazi.nix
-│   │   │   ├── zellij.nix
-│   │   │   └── zoxide.nix
-│   │   ├── scripts
-│   │   │   ├── default.nix
-│   │   │   └── wall-cycle.nix
-│   │   └── services
-│   │       ├── default.nix
-│   │       ├── gnome-keyring.nix
-│   │       └── mpd.nix
-│   ├── mkHost.nix                   # Host builder used by flake.nix
-│   └── system                       # NixOS system-level (shared by hosts)
-│       ├── boot.nix                 # Bootloader, kernel, ZRAM
-│       ├── default.nix              # Imports all system modules
-│       ├── fish.nix
-│       ├── hardware-utils.nix       # PipeWire audio
-│       ├── networking.nix           # Firewall, NetworkManager, ports
-│       ├── nix-settings.nix         # GC, substituters, experimental features
-│       ├── profile.nix
-│       ├── sops.nix                 # Sops-nix secret paths and config
-│       ├── users.nix                # User accounts, passwords, Home Manager
-│       └── virtualization.nix       # Podman, Libvirt, Virt-manager
-├── README.md
-├── secrets                          # All secrets encrypted at rest
-│   ├── cloudflared.yaml             # Sops-encrypted Cloudflare tunnel token
-│   ├── gpg-master-key.asc.age       # Age-encrypted GPG master key backup
-│   ├── gpg-public-key.asc.age       # Age-encrypted GPG public key backup
-│   ├── gpg-subkeys.asc.age          # Age-encrypted GPG subkeys backup
-│   ├── key.age                      # Age private key (encrypted with passphrase)
-│   └── user-password.yaml           # Sops-encrypted user password hashes
-└── wallpapers
-    └── nix.jpg
+nixos-config/
+├── flake.nix              inputs + wiring, nothing else
+├── flake/                 flake-parts modules: hosts · templates · devshell
+├── lib/mkHost.nix         the one constructor every host goes through
+├── hosts/<host>/          machine-specific facts + the host's module list
+├── modules/
+│   ├── nixos/             SYSTEM scope (root, /etc, services)
+│   └── home/              USER scope   (~, dotfiles, user apps)
+├── templates/             per-project dev shells (rust · cpp · python)
+├── secrets/               sops-encrypted, age keys
+└── justfile               the daily interface
 ```
 
----
+## The three scopes
 
-## Hosts
+| Scope  | Where | Rule of thumb |
+|--------|-------|---------------|
+| SYSTEM | `modules/nixos/` | needs root, touches `/etc`, runs as a system service |
+| USER   | `modules/home/`  | only affects `~` or the user session |
+| HOST   | `hosts/<host>/`  | true of exactly one machine (UUIDs, monitors, containers) |
 
-| Host    | Entry point                | Notes                                              |
-|---------|----------------------------|----------------------------------------------------|
-| `raven` | `hosts/raven/raven.nix`    | Workstation: AMD GPU, Podman services, local AI    |
-| `kerr`  | `hosts/kerr/kerr.nix`      |                                                    |
-| `comet` | `hosts/comet/comet.nix`    |                                                    |
-| `gamma` | `hosts/gamma/gamma.nix`    |                                                    |
+The only SYSTEM⇄USER bridge is `modules/nixos/core/home-manager.nix`. Hosts choose which
+user modules apply in `hosts/<host>/home.nix`. Home Manager runs as a NixOS module with
+`useGlobalPkgs`, so there is a single nixpkgs and a single unfree policy.
 
-Each host directory holds its own generated `hardware-configuration.nix`; everything shared lives in `modules/`.
+**Imports are the feature flags.** There is no `profile.desktop` boolean: a host that
+imports `modules/nixos/desktop` has a desktop, one that doesn't, doesn't. To see what a
+host is, read its `default.nix`; it should be nothing but an import list and a few options.
 
----
+## File header
 
-## Security Stack
+Every `.nix` file starts with the same block:
 
-```
-Age passphrase (230-bit entropy)
-        │
-        ▼
-  secrets/key.age  ──────────────────────────────────────┐
-        │                                                 │
-        ▼                                                 │
-  /var/lib/sops-nix/key.txt                              │
-        │                                                 │
-        ├──▶ secrets/user-password.yaml                  │
-        ├──▶ secrets/cloudflared.yaml                    │
-        ├──▶ secrets/gpg-master-key.asc.age  ◀───────────┘
-        ├──▶ secrets/gpg-subkeys.asc.age
-        └──▶ secrets/gpg-public-key.asc.age
-                    │
-                    ▼
-            GPG Master Key [C]
-              ├── [S] Sign subkey       ──▶ git commit signing
-              ├── [E] Encrypt subkey    ──▶ file/sops encryption
-              ├── [A] Auth subkey 1     ──▶ SSH: GitHub / GitLab / Codeberg
-              └── [A] Auth subkey 2     ──▶ SSH: personal servers
+```nix
+# ░▒▓ GPU-AMD ▓▒░ ──────────────────────────────────────────────
+# scope    SYSTEM
+# concern  AMD GPU only: drivers, Vulkan, OpenCL
+# owns     hardware.graphics · hardware.amdgpu
+# debug    vulkaninfo --summary · amdgpu_top · lsmod | grep amdgpu
+# ──────────────────────────────────────────────────────────────
 ```
 
-**Security properties**
+* **scope**: `SYSTEM`, `USER`, `HOST` or `FLAKE`
+* **concern**: the single thing this file is about. If you need "and", split the file.
+* **owns**: the option paths this file is responsible for.
+* **debug**: the first command to run when this file misbehaves.
 
-- No plaintext secrets anywhere — all secrets encrypted at rest, decrypted only at system activation
-- No SSH private key files — SSH identities derived from GPG auth subkeys via gpg-agent
-- No password authentication — SSH key-only, root login disabled
-- Atomic user state — `users.mutableUsers = false`, all accounts declared in config
-- Git is safe to be public — every sensitive file is encrypted before commit
-- 230-bit passphrase entropy — computationally infeasible to brute force under any realistic attack model
+Greppable tags used in comments:
 
----
+| Tag | Meaning |
+|-----|---------|
+| `# HACK:` | a workaround; `just hacks` lists them all |
+| `# WHY:`  | a non-obvious decision |
+| `# NOTE:` | something to know before changing it |
+| `# TODO:` | unfinished |
+| `# FALLBACK:` | commented-out config to restore if something breaks |
 
-## Design Principles
+## Daily use
 
-**Scrollable tiling** via Niri — a fluid, modern Wayland compositor with scroll-based tiling workflow.
-
-**Single source of truth** — the git repository is the complete and authoritative description of the system. Manual changes are discarded on rebuild.
-
-**One builder, many hosts** — `modules/mkHost.nix` assembles every machine from the same shared modules, so a new host is a small file plus its hardware config.
-
-**Cryptographic secret management** via SOPS-nix and Age. Secrets are decrypted only at system activation time and never written to the Nix store in plaintext.
-
-**Atomic immutability** enforced by `users.mutableUsers = false`. All user accounts and password hashes are declared within the Nix configuration and cannot drift.
-
-**Performance tuning** — kernel and AMD GPU tweaks (RADV, Vulkan) with ZRAM swap.
-
-**GPG as SSH root of trust** — a single GPG keyring manages both commit signing and SSH authentication. Restoring the GPG master key is sufficient to recover all SSH identities.
-
----
-
-## System Management
-
-Fish abbreviations — all paths and hostnames are resolved dynamically from `networking.hostName`:
-
-| Abbreviation    | Expands To                                              |
-|-----------------|---------------------------------------------------------|
-| `systemupdate`  | `sudo nixos-rebuild switch --flake <flake>#<host>`     |
-| `flakeupdate`   | `sudo nix flake update --flake <flake>`                |
-| `nixconfig`     | `nvim <flake>/hosts/<host>/<host>.nix`                 |
-| `homeconfig`    | `nvim <flake>/modules/home/home.nix`                   |
-| `fishconfig`    | `nvim <flake>/modules/home/programs/fish.nix`          |
-| `niriconfig`    | `nvim <flake>/modules/home/desktop/niri.nix`           |
-
-Modern CLI replacements:
-
-| Legacy  | Replacement    | Notes                        |
-|---------|----------------|-------------------------------|
-| `ls`    | `eza --icons`  | Enhanced file listing        |
-| `cd`    | `z` (zoxide)   | Fast directory jumping       |
-| `cat`   | `bat`          | Syntax-highlighted pager     |
-| `grep`  | `rg` (ripgrep) | Fast recursive search        |
-| `find`  | `fd`           | Fast, user-friendly find     |
-| `top`   | `btop`         | Advanced system monitor      |
-| `df`    | `duf`          | Modern disk usage            |
-| `du`    | `dust`         | Intuitive disk usage         |
-| `ps`    | `procs`        | Modern process viewer        |
-
----
-
-## Fresh Installation
-
-Replace `<host>` with one of `raven`, `kerr`, `comet` or `gamma`.
-
-### Prerequisites
-
-- NixOS minimal ISO booted
-- Disk partitioned with EFI and root partitions
-- Network connected
-
-### Step 1 — Partition and format
-
-```bash
-# Example layout (adjust device names as needed)
-parted /dev/sda -- mklabel gpt
-parted /dev/sda -- mkpart ESP fat32 1MB 512MB
-parted /dev/sda -- mkpart primary 512MB 100%
-parted /dev/sda -- set 1 esp on
-
-mkfs.fat -F 32 -n boot /dev/sda1
-mkfs.ext4 -L nixos /dev/sda2
+```
+just            list recipes
+just build      build without activating
+just diff       build, then show package changes (nvd)
+just switch     activate
+just check      nix flake check --show-trace
+just lint       statix + deadnix
+just fmt        nixfmt everything
 ```
 
-### Step 2 — Mount and generate the hardware config
+Run `direnv allow` once in the repo to get `just`, `nvd`, `statix`, `deadnix`, `nixfmt`.
+Always `just diff` before `just switch`.
 
-```bash
-mount /dev/disk/by-label/nixos /mnt
-mkdir -p /mnt/boot
-mount /dev/disk/by-label/boot /mnt/boot
+## Debugging cookbook
 
-nixos-generate-config --root /mnt
-```
+| Question | Command |
+|----------|---------|
+| Which file sets this option? | `just where services.ollama.enable` |
+| What is its final value? | `just value services.ollama.enable` |
+| Which files are user-scope? | `just scope USER` |
+| Which workarounds exist? | `just hacks` |
+| Explore the whole config | `just repl` then `config.<tab>` |
+| Eval error with no location | `just check` (it passes `--show-trace`) |
+| Home Manager failed on switch | `journalctl -u home-manager-nexnc` |
+| A user service misbehaves | `systemctl --user status <unit>` |
+| A path is "not found" in a flake | `git add -N` the new file; flakes only see tracked files |
 
-### Step 3 — Clone the repository
+## Adding things
 
-`nixos-generate-config` creates `/mnt/etc/nixos`, so keep its hardware file, clear the directory, then clone into it:
+**A module.** Create the file in the right scope directory with the header, add it to that
+directory's `default.nix`. Put the abbreviations for a tool in the same file as the tool.
+Settings that a module needs from another concern (e.g. a user group) are added by *that*
+module (`users.users.<name>.extraGroups = [ "i2c" ];` lives in `hardware/i2c.nix`).
 
-```bash
-nix-shell -p git age
+**A host.**
 
-cp /mnt/etc/nixos/hardware-configuration.nix /tmp/
-rm -rf /mnt/etc/nixos
+1. `cp -r hosts/raven hosts/<new>` and delete what isn't shared (containers, ai, storage).
+2. Replace `hardware-configuration.nix` with the output of `nixos-generate-config` on that machine.
+3. Edit the import list in `hosts/<new>/default.nix` (no desktop? drop `desktop`, `gaming`, and the `home/desktop`, `home/apps`, `home/media` entries).
+4. Add `<new> = mkHost { hostname = "<new>"; modules = [ ../hosts/<new> ]; };` to `flake/hosts.nix`.
 
-git clone https://github.com/nexnc/ricefields.git /mnt/etc/nixos
-cd /mnt/etc/nixos
+**A per-project dev shell.** `nix-init rust|cpp|python` inside a project runs
+`nix flake init -t /etc/nixos#<name>`, locks it, and enables direnv. Templates live in
+`templates/` as plain, real flakes. Bump their `nixpkgs` URL when the system channel moves.
 
-cp /tmp/hardware-configuration.nix hosts/<host>/hardware-configuration.nix
-git add hosts/<host>/hardware-configuration.nix   # flakes only see tracked files
-```
+## Secrets
 
-### Step 4 — Place the Age key
+sops-nix with an age key at `/var/lib/sops-nix/key.txt`. Shared secrets (user passwords)
+are in `modules/nixos/core/sops.nix`. A host-only secret is declared **next to the thing
+that uses it** (e.g. `hosts/raven/containers/cloudflared.nix`). Edit with
+`sops secrets/<file>.yaml`.
 
-```bash
-mkdir -p /mnt/var/lib/sops-nix
-# Decrypt key.age using your age passphrase
-age --decrypt secrets/key.age > /mnt/var/lib/sops-nix/key.txt
-chmod 600 /mnt/var/lib/sops-nix/key.txt
-```
+## Known hacks
 
-### Step 5 — Install
+`just hacks` is the source of truth. Today: container/libvirt start ordering after
+`graphical.target`, the greetd/home-manager unit overrides, and the greeter-user audio
+conditions. Each has a comment; replace "carried over" with the real symptom when you
+rediscover it.
 
-```bash
-# Passwords come from sops, so skip the interactive root password prompt
-nixos-install --no-root-passwd --flake .#<host>
-reboot
-```
+## Changes from the previous layout
 
----
-
-## Adding a New Host
-
-1. Create `hosts/<hostname>/<hostname>.nix` as the host entry point
-2. Copy `hardware-configuration.nix` from `nixos-generate-config` into the same directory
-3. Add a `hardware.nix` next to it if the machine needs hardware-specific config
-4. Register the host in `flake.nix` through `modules/mkHost.nix`
-5. Track the new files (`git add hosts/<hostname>`), then build:
-   `sudo nixos-rebuild switch --flake /etc/nixos#<hostname>`
-
----
-
-## GPG Key Information
-
-| Key | ID | Usage |
-|-----|----|-------|
-| Master | `0xCDC7E9A2F52F0356` | Certify only, never used daily |
-| Sign | `0xDC9F9D4EAA4F9406` | Git commit and tag signing |
-| Encrypt | `0xD46A2BDD5DF7C9A6` | File and sops encryption |
-| Auth (git) | `0xBA51E1614C368250` | SSH: GitHub, GitLab, Codeberg |
-| Auth (servers) | `0xBD99DFE3D861B558` | SSH: personal servers |
-
-Subkeys expire every 5 years. To renew:
-
-```bash
-gpg --expert --edit-key 0xCDC7E9A2F52F0356
-gpg> key <subkey-number>
-gpg> expire
-gpg> save
-# re-export and re-encrypt to secrets/
-```
-
----
-**Note:** This README is AI-Generated (I get lazy when writing documentation)
----
-
-<div align="center">
-Author: NEXNC &nbsp;·&nbsp; Hosts: raven · kerr · comet · gamma &nbsp;·&nbsp; Target: NixOS 26.05 &nbsp;·&nbsp; License: MIT
-</div>
-
-
+* `profile.desktop` and its `mkIf` wrappers removed; imports decide.
+* `specialArgs.currentTheme` and `systemHostname` removed; use `profile.theme` and `osConfig.networking.hostName`.
+* `hardware.nix` split into `gpu-amd`, `bluetooth`, `i2c`, `storage`; `networking.nix` split into networking/firewall/ssh; `packages.nix` dissolved into the module each package belongs to.
+* Dev-shell flakes are real templates instead of `writeText` strings; `nix-init` wraps `nix flake init -t`.
+* `import-tree` input dropped (imports are explicit); `mkHost` is now used.
+* gnome-keyring is system-level only; gpg-agent is the sole SSH agent.
+* Vulkan `VK_ICD_FILENAMES`/`AMD_VULKAN_ICD` removed (see the FALLBACK in `gpu-amd.nix`).
+* Hardcoded Catppuccin colours removed from lazygit and zellij (stylix themes them); gitui and starship still hardcode theirs.
+* `jj` difftastic config fixed (`merge-tools.difft`); the old keys were not jj settings.
+* The `nixconfig` abbreviation now points at a file that exists.
