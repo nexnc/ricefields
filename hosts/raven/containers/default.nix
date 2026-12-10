@@ -1,21 +1,15 @@
-{ config, pkgs, lib, ... }:
+# ░▒▓ CONTAINERS ▓▒░ ───────────────────────────────────────────
+# scope    HOST
+# concern  OCI containers run by podman; one file per container
+# owns     virtualisation.oci-containers
+# debug    podman ps -a · journalctl -u podman-<name>
+# ──────────────────────────────────────────────────────────────
 
 {
-  virtualisation.oci-containers = {
-    backend = "podman";
-    containers = 
-      (import ./portainer.nix) //
-      (import ./cloudflared.nix { inherit config pkgs; });
-  };
+  imports = [
+    ./portainer.nix
+    ./cloudflared.nix
+  ];
 
-  # Push container startup after graphical.target so the desktop loads immediately
-  systemd.services.podman-portainer = {
-    after = [ "graphical.target" ];
-    wantedBy = lib.mkForce [ "graphical.target" ];
-  };
-
-  systemd.services.podman-cloudflared = {
-    after = [ "graphical.target" ];
-    wantedBy = lib.mkForce [ "graphical.target" ];
-  };
+  virtualisation.oci-containers.backend = "podman";
 }
