@@ -1,11 +1,12 @@
-{ config, lib, pkgs, ... }:
+# ░▒▓ PORTALS ▓▒░ ──────────────────────────────────────────────
+# scope    SYSTEM
+# concern  xdg-desktop-portal backends per interface
+# owns     xdg.portal
+# debug    busctl --user tree org.freedesktop.portal.Desktop
+# ──────────────────────────────────────────────────────────────
 
-lib.mkIf config.profile.desktop {
-  programs.niri = {
-    enable = true;
-    package = pkgs.niri;
-  };
-
+{ pkgs, ... }:
+{
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
