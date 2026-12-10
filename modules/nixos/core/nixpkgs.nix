@@ -5,6 +5,14 @@
 # debug    nix eval .#nixosConfigurations.raven.config.nixpkgs.config
 # ──────────────────────────────────────────────────────────────
 
-_: {
-  nixpkgs.config.allowUnfree = true;
+{ lib, ... }:
+{
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "open-webui"
+      "steam"
+      "steam-unwrapped"
+      "steam-run"
+    ];
 }
