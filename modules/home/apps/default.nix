@@ -1,0 +1,14 @@
+# ░▒▓ APPS ▓▒░ ─────────────────────────────────────────────────
+# scope    USER
+# concern  end-user GUI applications; aggregator only
+# owns     imports
+# ──────────────────────────────────────────────────────────────
+
+{
+  imports = [
+    ./browser.nix
+    ./gaming.nix
+    ./creative.nix
+    ./utilities.nix
+  ];
+}
