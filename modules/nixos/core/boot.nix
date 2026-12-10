@@ -15,12 +15,10 @@
         consoleMode = "max";
       };
       efi.canTouchEfiVariables = true;
-      # NOTE: 0 hides the menu; hold a key at power-on to reach older generations.
-      timeout = 0;
+      timeout = 3;
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    # NOTE: fsck.mode=skip trades boot speed for no automatic disk repair.
-    kernelParams = [ "quiet" "splash" "noresume" "fsck.mode=skip" ];
+    kernelParams = [ "quiet" "splash" "noresume"];
     consoleLogLevel = 3;
   };
 }
