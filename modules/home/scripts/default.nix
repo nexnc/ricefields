@@ -1,5 +1,0 @@
-{
-  imports = [
-    # Scrip.nix
-  ];
-}

@@ -1,11 +1,19 @@
-{ config, pkgs, ... }: 
+# ░▒▓ NIXVIM ▓▒░ ───────────────────────────────────────────────
+# scope    USER
+# concern  neovim, configured declaratively
+# owns     programs.nixvim
+# debug    nvim --headless +checkhealth +qa · :LspInfo
+# ──────────────────────────────────────────────────────────────
 
-
+{ inputs, pkgs, ... }:
 {
+  imports = [ inputs.nixvim.homeModules.nixvim ];
+
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
     nixpkgs.source = pkgs.path;
+
 
     clipboard = {
       register = "unnamedplus";
@@ -30,21 +38,7 @@
       splitbelow = true;
     };
 
-    globals = {
-      mapleader = " ";
-      clipboard = {
-        name = "wl-clipboard";
-        copy = {
-          "+" = "${pkgs.wl-clipboard}/bin/wl-copy";
-          "*" = "${pkgs.wl-clipboard}/bin/wl-copy --primary";
-        };
-        paste = {
-          "+" = "${pkgs.wl-clipboard}/bin/wl-paste --no-newline";
-          "*" = "${pkgs.wl-clipboard}/bin/wl-paste --primary --no-newline";
-        };
-        cache_enabled = 0;
-      };
-    };
+    globals.mapleader = " ";
 
     plugins = {
       lualine.enable = true;
@@ -56,7 +50,7 @@
       comment.enable = true;
       vim-surround.enable = true;
       telescope.enable = true;
-      
+
       treesitter = {
         enable = true;
         settings = {
