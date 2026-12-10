@@ -1,11 +1,15 @@
-{ pkgs, ... }:
+# ░▒▓ DESKTOP ▓▒░ ──────────────────────────────────────────────
+# scope    USER
+# concern  user-side graphical session; aggregator only
+# owns     imports
+# ──────────────────────────────────────────────────────────────
 
 {
-
   imports = [
-    # --- Compositor & Wallpaper ---
-    ./niri.nix
-
-    # --- Shared Wayland Tools ---
+    ./niri
+    ./foot.nix
+    ./mime.nix
+    ./wayland.nix
+    ./udiskie.nix
   ];
 }
