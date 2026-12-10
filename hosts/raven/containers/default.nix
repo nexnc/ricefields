@@ -7,8 +7,6 @@
 
 {
   imports = [
-    ./portainer.nix
-    ./cloudflared.nix
   ];
 
   virtualisation.oci-containers.backend = "podman";
