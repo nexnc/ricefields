@@ -7,6 +7,7 @@
 {
   imports = [
     ./file-tools.nix
+    ./filen-cli.nix
     ./network-tools.nix
     ./device-tools.nix
     ./yazi.nix
