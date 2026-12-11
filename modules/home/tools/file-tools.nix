@@ -1,7 +1,7 @@
 # ░▒▓ FILE-TOOLS ▓▒░ ───────────────────────────────────────────
 # scope    USER
 # concern  archives, metadata, disk usage, sync
-# owns     p7zip · exiftool · rclone · aria2 · filen-cli · ncdu · gdu · pastebinit
+# owns     p7zip · exiftool · rclone · aria2 · ncdu · gdu · pastebinit
 # debug    which -a rclone
 # ──────────────────────────────────────────────────────────────
 
@@ -12,7 +12,6 @@
     exiftool
     rclone
     aria2
-    filen-cli
     ncdu
     gdu
     pastebinit
