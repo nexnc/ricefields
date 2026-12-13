@@ -7,5 +7,6 @@
 {
   imports = [
     ./toolchains.nix
+    ./kicad.nix
   ];
 }
