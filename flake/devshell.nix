@@ -1,6 +1,6 @@
 # ░▒▓ DEVSHELL ▓▒░ ─────────────────────────────────────────────
 # scope    FLAKE
-# concern  tooling for working on THIS repo (not your projects)
+# concern  tooling for working on THIS repo (not the projects)
 # owns     devShells.default · formatter
 # debug    nix develop · direnv allow
 # ──────────────────────────────────────────────────────────────
