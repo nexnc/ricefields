@@ -24,7 +24,13 @@ in
     wantedBy = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
-    path = [ pkgs.quickshell ] ++ extraPackages;
+    path = [
+      pkgs.quickshell
+      "/run/wrappers"
+      "/etc/profiles/per-user/%u"
+      "/nix/var/nix/profiles/default"
+      "/run/current-system/sw"
+    ] ++ extraPackages;
     serviceConfig = {
       ExecStart = "${package}/bin/dms run --session";
       Restart = "on-failure";
