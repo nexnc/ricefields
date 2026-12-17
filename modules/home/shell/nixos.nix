@@ -27,8 +27,50 @@ in
     functions.nix-init = ''
       set -l env_type $argv[1]
       if test -z "$env_type"
-        echo "Usage: nix-init [rust|cpp|python]"
+        echo "Usage: nix-init [rust|cpp|python|module [name] [user|system|host|flake]]"
         return 1
+      end
+
+      # ── module: scaffold a .nix file with the repo's header format
+      if test "$env_type" = module
+        set -l name module
+        test -n "$argv[2]"; and set name (string replace -r '\.nix$' "" -- $argv[2])
+        set -l scope USER
+        test -n "$argv[3]"; and set scope (string upper -- $argv[3])
+        set -l file $name.nix
+
+        if test -e $file
+          echo "$file already exists, aborting" >&2
+          return 1
+        end
+
+        set -l title (string upper -- $name)
+        set -l pad (math 64 - 11 - (string length -- $title))
+        set -l top "# ░▒▓ $title ▓▒░ "(string repeat -n $pad ─)
+        set -l rule "# "(string repeat -n 62 ─)
+
+        set -l body
+        switch $scope
+          case USER
+            set body "{ pkgs, ... }:" "{" "  home.packages = with pkgs; [" "    " "  ];" "}"
+          case SYSTEM HOST
+            set body "{ pkgs, ... }:" "{" "  environment.systemPackages = with pkgs; [" "    " "  ];" "}"
+          case '*'
+            set body "_: {" "}"
+        end
+
+        printf '%s\n' \
+          $top \
+          "# scope    $scope" \
+          "# concern  " \
+          "# owns     " \
+          "# debug    " \
+          $rule \
+          "" \
+          $body > $file
+
+        echo "Created $file (scope: $scope)."
+        return 0
       end
 
       if test -e flake.nix
