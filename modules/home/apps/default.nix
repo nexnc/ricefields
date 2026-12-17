@@ -10,5 +10,6 @@
     ./gaming.nix
     ./creative.nix
     ./utilities.nix
+    ./helium.nix
   ];
 }
