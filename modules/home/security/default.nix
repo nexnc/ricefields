@@ -1,6 +1,6 @@
 # ░▒▓ SECURITY ▓▒░ ─────────────────────────────────────────────
 # scope    USER
-# concern  user-side keys and secrets; aggregator only
+# concern  user-side keys, secrets, keepassxc, ente-auth and ente-desktop; aggregator only
 # owns     imports
 # ──────────────────────────────────────────────────────────────
 
@@ -9,5 +9,7 @@
     ./gpg.nix
     ./ssh.nix
     ./keyring.nix
+    ./keepassxc.nix
+    ./ente.nix
   ];
 }
