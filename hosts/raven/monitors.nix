@@ -7,9 +7,9 @@
 
 { config, ... }:
 {
-  home-manager.users.${config.user.name}.programs.niri.settings.outputs."DP-1".mode = {
-    width = 1920;
-    height = 1080;
-    refresh = 164.998;
+  home-manager.users.${config.user.name}.programs.niri.settings.outputs."HDMI-A-1".mode = {
+    width = 1366;
+    height = 768;
+    refresh = 59.790;
   };
 }
