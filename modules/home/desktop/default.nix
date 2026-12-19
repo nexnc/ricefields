@@ -8,6 +8,7 @@
   imports = [
     ./niri
     ./foot.nix
+    ./wezterm.nix
     ./mime.nix
     ./wayland.nix
     ./udiskie.nix

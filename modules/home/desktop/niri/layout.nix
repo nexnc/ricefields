@@ -73,6 +73,7 @@
       window-rule {
           match app-id="^foot$"
           match app-id="^footclient$"
+          match app-id=r#"^(foot|org\.wezfurlong\.wezterm)$"#
           background-effect {
               blur true
           }
