@@ -9,6 +9,11 @@
 {
   imports = [ inputs.nixvim.homeModules.nixvim ];
 
+  stylix.targets.nixvim.transparentBackground = {
+    main = true;
+    signColumn = true;
+  };
+
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
@@ -50,6 +55,18 @@
       comment.enable = true;
       vim-surround.enable = true;
       telescope.enable = true;
+
+      transparent = {
+        enable = true;
+        settings = {
+          extra_groups = [
+            "NormalFloat"
+            "NvimTreeNormal"
+            "TelescopeNormal"
+            "TelescopeBorder"
+          ];
+        };
+      };
 
       treesitter = {
         enable = true;
