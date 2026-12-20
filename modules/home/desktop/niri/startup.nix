@@ -7,5 +7,6 @@
 
 _: {
   programs.niri.settings.spawn-at-startup = [
+    { command = [ "filen-desktop" ]; }
   ];
 }
