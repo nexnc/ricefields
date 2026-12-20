@@ -11,5 +11,6 @@
     ./creative.nix
     ./utilities.nix
     ./helium.nix
+    ./filen.nix
   ];
 }
