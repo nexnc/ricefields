@@ -18,13 +18,10 @@
     enable = true;
     defaultEditor = true;
     nixpkgs.source = pkgs.path;
-
-
     clipboard = {
       register = "unnamedplus";
       providers.wl-copy.enable = true;
     };
-
     opts = {
       number = true;
       relativenumber = true;
@@ -56,6 +53,15 @@
       vim-surround.enable = true;
       telescope.enable = true;
 
+      yazi = {
+        enable = true;
+        settings = {
+          open_for_directories = true;
+          floating_window_scaling_factor = 0.85;
+          yazi_floating_window_border = "rounded";
+        };
+      };
+
       transparent = {
         enable = true;
         settings = {
@@ -67,7 +73,6 @@
           ];
         };
       };
-
       treesitter = {
         enable = true;
         settings = {
@@ -75,7 +80,6 @@
           indent.enable = true;
         };
       };
-
       lsp = {
         enable = true;
         servers = {
@@ -88,7 +92,6 @@
           nil_ls.enable = true;
         };
       };
-
       render-markdown = {
         enable = true;
         settings = {
@@ -113,13 +116,17 @@
       };
     };
     keymaps = [
-  { mode = "n"; key = "<leader>nf"; action = "<cmd>Telekasten find_notes<cr>"; options.desc = "Find notes"; }
+  { mode = "n"; key = "<leader>nf"; action = "<cmd>Telekasten find_notes<cr>"; options.desc = "Find notes"; }   
   { mode = "n"; key = "<leader>ng"; action = "<cmd>Telekasten search_notes<cr>"; options.desc = "Grep notes"; }
   { mode = "n"; key = "<leader>nd"; action = "<cmd>Telekasten goto_today<cr>"; options.desc = "Daily note"; }
   { mode = "n"; key = "<leader>nn"; action = "<cmd>Telekasten new_note<cr>"; options.desc = "New note"; }
   { mode = "n"; key = "<leader>nb"; action = "<cmd>Telekasten show_backlinks<cr>"; options.desc = "Show backlinks"; }
   { mode = "n"; key = "<leader>nl"; action = "<cmd>Telekasten insert_link<cr>"; options.desc = "Insert wikilink"; }
+  # Yazi
   { mode = "n"; key = "<leader>nt"; action = "<cmd>Telekasten show_tags<cr>"; options.desc = "Show tags"; }
+  { mode = [ "n" "v" ]; key = "<leader>-"; action = "<cmd>Yazi<cr>"; options.desc = "Open Yazi at current file"; }
+  { mode = "n"; key = "<leader>cw"; action = "<cmd>Yazi cwd<cr>"; options.desc = "Open Yazi in cwd"; }
+  { mode = "n"; key = "<leader>yr"; action = "<cmd>Yazi toggle<cr>"; options.desc = "Resume last Yazi session"; }
 ];
   };
 }
