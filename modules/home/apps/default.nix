@@ -12,5 +12,6 @@
     ./utilities.nix
     ./helium.nix
     ./filen.nix
+    ./proton.nix
   ];
 }

@@ -11,7 +11,6 @@
     p7zip
     exiftool
     rclone
-    proton-drive-cli
     aria2
     ncdu
     gdu
