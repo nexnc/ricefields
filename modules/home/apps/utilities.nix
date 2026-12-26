@@ -13,6 +13,7 @@
     kdePackages.okular
     qbittorrent
     valent
+    localsend
     pavucontrol
   ];
 }
