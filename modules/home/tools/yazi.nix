@@ -18,7 +18,7 @@ _: {
           orphan = true;
         }
       ];
-      open.rules = [
+      open.prepend_rules = [
         {
           mime = "image/*";
           use = "image";
