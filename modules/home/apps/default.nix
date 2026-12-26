@@ -13,5 +13,6 @@
     ./helium.nix
     ./filen.nix
     ./proton.nix
+    ./syncthing.nix
   ];
 }
