@@ -1,7 +1,7 @@
 # ░▒▓ UTILITIES ▓▒░ ────────────────────────────────────────────
 # scope    USER
 # concern  everyday desktop utilities
-# owns     viewers · qbittorrent · valent · pavucontrol
+# owns     viewers · qbittorrent · pavucontrol
 # debug    which {program}
 # ──────────────────────────────────────────────────────────────
 
@@ -12,8 +12,6 @@
     kdePackages.kate
     kdePackages.okular
     qbittorrent
-    valent
-    localsend
     pavucontrol
   ];
 }

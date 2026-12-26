@@ -9,5 +9,6 @@
     ./flatpak.nix
     ./printing.nix
     ./storage.nix
+    ./sharing.nix
   ];
 }
