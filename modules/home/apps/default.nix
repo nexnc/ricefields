@@ -14,5 +14,6 @@
     ./filen.nix
     ./proton.nix
     ./syncthing.nix
+    ./rclone.nix
   ];
 }

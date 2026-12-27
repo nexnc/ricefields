@@ -1,7 +1,7 @@
 # ░▒▓ FILE-TOOLS ▓▒░ ───────────────────────────────────────────
 # scope    USER
 # concern  archives, metadata, disk usage, sync
-# owns     p7zip · exiftool · rclone · aria2 · ncdu · proton-drive-cli · gdu · pastebinit
+# owns     p7zip · exiftool · aria2 · ncdu · proton-drive-cli · gdu · pastebinit
 # debug    which -a rclone
 # ──────────────────────────────────────────────────────────────
 
@@ -10,7 +10,6 @@
   home.packages = with pkgs; [
     p7zip
     exiftool
-    rclone
     aria2
     ncdu
     gdu
