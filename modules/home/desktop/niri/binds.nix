@@ -12,28 +12,74 @@ let
   # helpers
   spawn = cmd: { action.spawn = cmd; };
   dms = args: spawn ([ "dms" ] ++ args);
-  ipc = args: dms ([ "ipc" "call" ] ++ args);
+  ipc =
+    args:
+    dms (
+      [
+        "ipc"
+        "call"
+      ]
+      ++ args
+    );
   act = name: { action.${name} = { }; }; # action without arguments
   actWith = name: arg: { action.${name} = arg; }; # action with an argument
 
   launchers = {
     "Mod+Return" = spawn [ "foot" ];
-    "Mod+R" = ipc [ "spotlight" "toggle" ];
+    "Mod+R" = ipc [
+      "spotlight"
+      "toggle"
+    ];
     "Mod+B" = spawn [ "librewolf" ];
-    "Mod+E" = spawn [ "foot" "-e" "yazi" ];
-    "Mod+L" = ipc [ "lock" "lock" ];
-    "Mod+W" = ipc [ "clipboard" "toggle" ];
-    "Mod+M" = spawn [ "foot" "-e" "rmpc" ];
-    "Mod+Z" = spawn [ "foot" "-e" "zellij" "attach" "-c" "main" ];
+    "Mod+E" = spawn [
+      "foot"
+      "-e"
+      "yazi"
+    ];
+    "Mod+A" = spawn [
+      "waydroid"
+      "show-full-ui"
+    ];
+    "Mod+L" = ipc [
+      "lock"
+      "lock"
+    ];
+    "Mod+W" = ipc [
+      "clipboard"
+      "toggle"
+    ];
+    "Mod+M" = spawn [
+      "foot"
+      "-e"
+      "rmpc"
+    ];
+    "Mod+Z" = spawn [
+      "foot"
+      "-e"
+      "zellij"
+      "attach"
+      "-c"
+      "main"
+    ];
   };
 
   shell = {
-    "Mod+N" = ipc [ "notifications" "toggleDoNotDisturb" ];
-    "Mod+Shift+W" = ipc [ "wallpaper" "next" ];
-    "Mod+Shift+T" = ipc [ "theme" "toggle" ];
+    "Mod+N" = ipc [
+      "notifications"
+      "toggleDoNotDisturb"
+    ];
+    "Mod+Shift+W" = ipc [
+      "wallpaper"
+      "next"
+    ];
+    "Mod+Shift+T" = ipc [
+      "theme"
+      "toggle"
+    ];
   };
 
   windows = {
+    "Mod+Shift+Slash" = act "show-hotkey-overlay";
     "Mod+C" = act "close-window";
     "Mod+F" = act "maximize-column";
     "Mod+Shift+F" = act "fullscreen-window";
@@ -89,22 +135,63 @@ let
     };
 
   screenshots = {
-    "Print" = dms [ "screenshot" "-d" shots ];
-    "Mod+Shift+Print" = dms [ "screenshot" "full" "-d" shots ];
-    "Mod+Print" = dms [ "screenshot" "window" "-d" shots ];
+    "Print" = dms [
+      "screenshot"
+      "-d"
+      shots
+    ];
+    "Mod+Shift+Print" = dms [
+      "screenshot"
+      "full"
+      "-d"
+      shots
+    ];
+    "Mod+Print" = dms [
+      "screenshot"
+      "window"
+      "-d"
+      shots
+    ];
   };
 
   media = {
-    "XF86AudioRaiseVolume" = spawn [ "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+" ];
-    "XF86AudioLowerVolume" = spawn [ "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-" ];
-    "XF86AudioMute" = spawn [ "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle" ];
-    "XF86AudioPlay" = spawn [ "playerctl" "play-pause" ];
-    "XF86AudioNext" = spawn [ "playerctl" "next" ];
-    "XF86AudioPrev" = spawn [ "playerctl" "previous" ];
+    "XF86AudioRaiseVolume" = spawn [
+      "wpctl"
+      "set-volume"
+      "@DEFAULT_AUDIO_SINK@"
+      "5%+"
+    ];
+    "XF86AudioLowerVolume" = spawn [
+      "wpctl"
+      "set-volume"
+      "@DEFAULT_AUDIO_SINK@"
+      "5%-"
+    ];
+    "XF86AudioMute" = spawn [
+      "wpctl"
+      "set-mute"
+      "@DEFAULT_AUDIO_SINK@"
+      "toggle"
+    ];
+    "XF86AudioPlay" = spawn [
+      "playerctl"
+      "play-pause"
+    ];
+    "XF86AudioNext" = spawn [
+      "playerctl"
+      "next"
+    ];
+    "XF86AudioPrev" = spawn [
+      "playerctl"
+      "previous"
+    ];
   };
 
   session = {
-    "Mod+Shift+E" = ipc [ "powermenu" "toggle" ];
+    "Mod+Shift+E" = ipc [
+      "powermenu"
+      "toggle"
+    ];
     "Mod+Shift+Q" = act "quit";
   };
 in

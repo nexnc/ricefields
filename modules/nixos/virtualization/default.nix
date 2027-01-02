@@ -8,5 +8,6 @@
   imports = [
     ./podman.nix
     ./libvirt.nix
+    ./waydroid.nix
   ];
 }
